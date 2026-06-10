@@ -1,0 +1,20 @@
+label {
+	margin-bottom: 0.2rem;
+}
+
+input, textarea, button {
+	border-radius: 2px !important;
+}
+
+small {
+	font-size: .62em;
+}
+
+.nav.nav-tabs li {
+	margin-bottom: 0;
+}
+
+.tab-pane {
+	border: 1px solid #dee2e6;
+	border-top: 0;
+}
