@@ -6,9 +6,9 @@ require_once SMARTMAILER_ROOT_DIR . '/src/SmartMailerFunctions.php';
 
 function smartmailer_status_badge( bool $active ): void {
 	if ( $active ) {
-		echo '<span class="text-success">' . esc_html__( 'Aktivní', 'smartmailer' ) . '</span>';
+		echo '<span class="text-success">' . esc_html__( 'Active', 'smartmailer' ) . '</span>';
 	} else {
-		echo '<span class="text-danger">' . esc_html__( 'Neaktivní', 'smartmailer' ) . '</span>';
+		echo '<span class="text-danger">' . esc_html__( 'Inactive', 'smartmailer' ) . '</span>';
 	}
 }
 
@@ -37,22 +37,22 @@ function smartmailer_settings_page(): void {
 
 			<div class="row">
 				<div class="col-6">
-					<h2 class="h4"><?php esc_html_e( 'Nastavení', 'smartmailer' ); ?></h2>
+					<h2 class="h4"><?php esc_html_e( 'Settings', 'smartmailer' ); ?></h2>
 
 					<div class="mb-3">
 						<label for="api-token">API Token</label>
 						<input type="text" name="apiToken" id="api-token" class="form-control" placeholder="smm_" value="<?php echo esc_attr( $api_token ); ?>" required />
-						<small>V administraci smartmailer.cz po přihlášení -&gt; Nastavení -&gt; API api_token -&gt; Generovat</small>
+						<small><?php esc_html_e( 'In the smartmailer.cz dashboard after login → Settings → API api_token → Generate', 'smartmailer' ); ?></small>
 					</div>
 					<div class="mb-3">
-						<label for="subscribe-list-uuid">UUID adresáře kam e-maily z účtu zákazníka nahrávat</label>
+						<label for="subscribe-list-uuid"><?php esc_html_e( 'Address book UUID to upload customer-account e-mails to', 'smartmailer' ); ?></label>
 						<input type="text" name="subscribeListUUID" id="subscribe-list-uuid" class="form-control" value="<?php echo esc_attr( $uuid ); ?>" required />
-						<small>Hodnotu UUID získáte po vytvoření adresáře ve SmartMaileru</small>
+						<small><?php esc_html_e( 'You get the UUID value after creating an address book in SmartMailer', 'smartmailer' ); ?></small>
 					</div>
 				</div>
 
 				<div class="col-6">
-					<h2 class="h4">Integrace</h2>
+					<h2 class="h4"><?php esc_html_e( 'Integrations', 'smartmailer' ); ?></h2>
 
 					<table class="table">
 						<thead>
@@ -65,8 +65,8 @@ function smartmailer_settings_page(): void {
 						<tbody>
 							<tr>
 								<td><input type="checkbox" name="integrationWordpress" <?php checked( (bool) get_option( 'smartmailer_int_wordpress', false ) ); ?>></td>
-								<td>WordPress (účty, komentáře)</td>
-								<td><span class="text-success"><?php esc_html_e( 'Aktivní', 'smartmailer' ); ?></span></td>
+								<td><?php esc_html_e( 'WordPress (accounts, comments)', 'smartmailer' ); ?></td>
+								<td><span class="text-success"><?php esc_html_e( 'Active', 'smartmailer' ); ?></span></td>
 							</tr>
 							<tr>
 								<td><input type="checkbox" name="integrationWoocommerce" <?php checked( (bool) get_option( 'smartmailer_int_woocommerce', false ) ); ?>></td>
@@ -85,28 +85,25 @@ function smartmailer_settings_page(): void {
 							</tr>
 						</tbody>
 					</table>
-					<small class="float-end">Aktivní/neaktivní plugin</small>
+					<small class="float-end"><?php esc_html_e( 'Plugin active/inactive', 'smartmailer' ); ?></small>
 				</div>
 			</div>
 
 			<div class="row">
 				<div class="col-6">
-					<button type="submit" name="saveSettings" class="btn btn-primary">Uložit</button>
+					<button type="submit" name="saveSettings" class="btn btn-primary"><?php esc_html_e( 'Save', 'smartmailer' ); ?></button>
 				</div>
 			</div>
 		</form>
 
 		<hr>
 		<div class="col-12">
-			<h2 class="h4">Export</h2>
-			<a href="<?php echo esc_url( $export_url ); ?>" class="btn btn-secondary btn-sm mt-1">Exportovat data do CSV</a>
+			<h2 class="h4"><?php esc_html_e( 'Export', 'smartmailer' ); ?></h2>
+			<a href="<?php echo esc_url( $export_url ); ?>" class="btn btn-secondary btn-sm mt-1"><?php esc_html_e( 'Export data to CSV', 'smartmailer' ); ?></a>
 		</div>
 
 		<hr>
-		<p>
-			Plugin slouží pro napojení na službu <a href="https://smartmailer.cz" target="_blank" rel="noopener">SmartMailer.cz</a> a je k dispozici zdarma. Nepotřebuje k fungování žádný cron, kontakty se automaticky přenáší při "vzniku". Například, pokud napíše někdo komentář na blogu, vytvoří objednávku ve WooCommerce apod.
-			Kontakty se nepřenáší zpětně, ale pouze od doby, kdy jste plugin nastavili. Pro přenos kontaktů zpětně (WordPress a WooCommerce) lze vyexportovat CSV, které lze následně naimportovat ve SmartMailer administraci.
-		</p>
+		<p><?php echo wp_kses_post( sprintf( __( 'The plugin connects WordPress and WooCommerce to the <a href="%s" target="_blank" rel="noopener">SmartMailer.cz</a> e-mailing service and is free. It needs no cron — contacts are transferred automatically the moment they are created (for example when someone writes a blog comment, creates a WooCommerce order, and so on). Contacts are not transferred retroactively, only from the time you set the plugin up. To transfer contacts retroactively (WordPress and WooCommerce) you can export a CSV and then import it in the SmartMailer dashboard.', 'smartmailer' ), 'https://smartmailer.cz' ) ); ?></p>
 	</div>
 	<?php
 }
@@ -137,7 +134,7 @@ function smartmailer_cf7_settings_page(): void {
 		);
 	}
 
-	smartmailer_render_mapping_page( 'Contact Form 7 - párování polí', $tabs, 'saveCF7Settings', 'Nemáte žádný CF7 formulář' );
+	smartmailer_render_mapping_page( __( 'Contact Form 7 — field mapping', 'smartmailer' ), $tabs, 'saveCF7Settings', __( 'You have no Contact Form 7 form', 'smartmailer' ) );
 }
 
 function smartmailer_wpf_settings_page(): void {
@@ -158,7 +155,7 @@ function smartmailer_wpf_settings_page(): void {
 		);
 	}
 
-	smartmailer_render_mapping_page( 'WPForms - párování polí', $tabs, 'saveWPFSettings', 'Nemáte žádný WPForms formulář' );
+	smartmailer_render_mapping_page( __( 'WPForms — field mapping', 'smartmailer' ), $tabs, 'saveWPFSettings', __( 'You have no WPForms form', 'smartmailer' ) );
 }
 
 function smartmailer_render_mapping_page( string $title, array $tabs, string $submit_name, string $empty_msg ): void {
@@ -177,7 +174,7 @@ function smartmailer_render_mapping_page( string $title, array $tabs, string $su
 
 			<ul class="nav nav-tabs mt-2" role="tablist">
 				<li class="nav-item">
-					<a class="nav-link disabled" aria-disabled="true"><strong>Vyberte formulář</strong> <span class="dashicons dashicons-arrow-right-alt"></span></a>
+					<a class="nav-link disabled" aria-disabled="true"><strong><?php esc_html_e( 'Select a form', 'smartmailer' ); ?></strong> <span class="dashicons dashicons-arrow-right-alt"></span></a>
 				</li>
 				<?php if ( empty( $tabs ) ) : ?>
 					<li class="nav-item">
@@ -200,7 +197,7 @@ function smartmailer_render_mapping_page( string $title, array $tabs, string $su
 								<?php $val = isset( $tab['values'][ $key ] ) ? (string) $tab['values'][ $key ] : ''; ?>
 								<div class="mb-3">
 									<label for="tab<?php echo (int) $tab['id'] . esc_attr( $key ); ?>" class="form-label"><?php echo esc_html( $caption ); ?></label>
-									<input type="text" id="tab<?php echo (int) $tab['id'] . esc_attr( $key ); ?>" class="form-control" name="tab<?php echo (int) $tab['id']; ?>[<?php echo esc_attr( $key ); ?>]" value="<?php echo esc_attr( $val ); ?>" placeholder="SmartMailer SLUG pole [FNAME]" />
+									<input type="text" id="tab<?php echo (int) $tab['id'] . esc_attr( $key ); ?>" class="form-control" name="tab<?php echo (int) $tab['id']; ?>[<?php echo esc_attr( $key ); ?>]" value="<?php echo esc_attr( $val ); ?>" placeholder="SmartMailer SLUG field [FNAME]" />
 								</div>
 							<?php endforeach; ?>
 						</div>
@@ -210,13 +207,13 @@ function smartmailer_render_mapping_page( string $title, array $tabs, string $su
 
 			<div class="row">
 				<div class="col-6">
-					<button type="submit" name="<?php echo esc_attr( $submit_name ); ?>" class="btn btn-primary">Uložit</button>
+					<button type="submit" name="<?php echo esc_attr( $submit_name ); ?>" class="btn btn-primary"><?php esc_html_e( 'Save', 'smartmailer' ); ?></button>
 				</div>
 			</div>
 		</form>
 
 		<hr>
-		<p>SLUG pole najdete v administraci SmartMaileru -&gt; Adresáře -&gt; Příjemci -&gt; Upravit adresář. Zde uvidíte u každého pole SLUG, podle kterého se pole párují.</p>
+		<p><?php esc_html_e( 'You will find the field SLUG in the SmartMailer dashboard → Address books → Recipients → Edit address book. There you will see the SLUG of each field, by which the fields are mapped.', 'smartmailer' ); ?></p>
 	</div>
 	<?php
 }

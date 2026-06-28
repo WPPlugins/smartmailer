@@ -36,7 +36,7 @@ final class SmartMailer {
 		}
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'Nemáte oprávnění k exportu dat.', 'smartmailer' ), '', array( 'response' => 403 ) );
+			wp_die( esc_html__( 'You do not have permission to export data.', 'smartmailer' ), '', array( 'response' => 403 ) );
 		}
 		check_admin_referer( 'smartmailer_export' );
 

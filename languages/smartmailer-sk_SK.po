@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: SmartMailer 1.1.5\n"
+"Report-Msgid-Bugs-To: https://smartmailer.cz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sk_SK\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+"X-Domain: smartmailer\n"
+
+msgid "SmartMailer"
+msgstr "SmartMailer"
+
+msgid "Contact Form 7"
+msgstr "Contact Form 7"
+
+msgid "WPForms"
+msgstr "WPForms"
+
+msgid "Settings"
+msgstr "Nastavenia"
+
+msgid "WPForms settings"
+msgstr "Nastavenia WPForms"
+
+msgid "Active"
+msgstr "Aktívne"
+
+msgid "Inactive"
+msgstr "Neaktívne"
+
+msgid "Saved!"
+msgstr "Uložené!"
+
+msgid "Don't forget to map the Contact Form 7 fields <a href=\"%s\">here</a>."
+msgstr "Nezabudnite namapovať polia Contact Form 7 <a href=\"%s\">tu</a>."
+
+msgid "Don't forget to map the WPForms fields <a href=\"%s\">here</a>."
+msgstr "Nezabudnite namapovať polia WPForms <a href=\"%s\">tu</a>."
+
+msgid "You do not have permission to export data."
+msgstr "Nemáte oprávnenie exportovať dáta."
+
+msgid "In the smartmailer.cz dashboard after login → Settings → API api_token → Generate"
+msgstr "V administrácii smartmailer.cz po prihlásení → Nastavenia → API api_token → Generovať"
+
+msgid "Address book UUID to upload customer-account e-mails to"
+msgstr "UUID adresára kam nahrávať e-maily z účtu zákazníka"
+
+msgid "You get the UUID value after creating an address book in SmartMailer"
+msgstr "Hodnotu UUID získate po vytvorení adresára v SmartMaileri"
+
+msgid "Integrations"
+msgstr "Integrácie"
+
+msgid "WordPress (accounts, comments)"
+msgstr "WordPress (účty, komentáre)"
+
+msgid "Plugin active/inactive"
+msgstr "Aktívny/neaktívny plugin"
+
+msgid "Save"
+msgstr "Uložiť"
+
+msgid "Export"
+msgstr "Export"
+
+msgid "Export data to CSV"
+msgstr "Exportovať dáta do CSV"
+
+msgid "Select a form"
+msgstr "Vyberte formulár"
+
+msgid "Contact Form 7 — field mapping"
+msgstr "Contact Form 7 — párovanie polí"
+
+msgid "You have no Contact Form 7 form"
+msgstr "Nemáte žiadny formulár Contact Form 7"
+
+msgid "WPForms — field mapping"
+msgstr "WPForms — párovanie polí"
+
+msgid "You have no WPForms form"
+msgstr "Nemáte žiadny formulár WPForms"
+
+msgid "The plugin connects WordPress and WooCommerce to the <a href=\"%s\" target=\"_blank\" rel=\"noopener\">SmartMailer.cz</a> e-mailing service and is free. It needs no cron — contacts are transferred automatically the moment they are created (for example when someone writes a blog comment, creates a WooCommerce order, and so on). Contacts are not transferred retroactively, only from the time you set the plugin up. To transfer contacts retroactively (WordPress and WooCommerce) you can export a CSV and then import it in the SmartMailer dashboard."
+msgstr "Plugin slúži na prepojenie WordPressu a WooCommerce s e-mailingovou službou <a href=\"%s\" target=\"_blank\" rel=\"noopener\">SmartMailer.cz</a> a je k dispozícii zadarmo. Nepotrebuje žiadny cron — kontakty sa prenášajú automaticky v okamihu vzniku (napríklad keď niekto napíše komentár na blogu, vytvorí objednávku vo WooCommerce a pod.). Kontakty sa neprenášajú spätne, iba od času, keď ste plugin nastavili. Na spätný prenos kontaktov (WordPress a WooCommerce) môžete vyexportovať CSV a následne ho naimportovať v administrácii SmartMaileru."
+
+msgid "You will find the field SLUG in the SmartMailer dashboard → Address books → Recipients → Edit address book. There you will see the SLUG of each field, by which the fields are mapped."
+msgstr "SLUG poľa nájdete v administrácii SmartMaileru → Adresáre → Príjemcovia → Upraviť adresár. Tu uvidíte pri každom poli SLUG, podľa ktorého sa polia párujú."

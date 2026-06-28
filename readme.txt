@@ -1,10 +1,10 @@
-=== SmartMailer ===
+=== SmartMailer – Email Marketing & Newsletters ===
 Contributors: dominikshaim
 Tags: newsletter, email marketing, woocommerce, contact form 7, wpforms
-Requires at least: 5.8
+Requires at least: 6.2
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.1.4
+Stable tag: 1.1.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -62,7 +62,18 @@ No data is sent until you enter a valid API token and enable at least one integr
 * Terms of Service: https://smartmailer.cz/obchodni-podminky
 * Privacy Policy: https://smartmailer.cz/zasady-ochrany-osobnich-udaju
 
+== Screenshots ==
+
+1. SmartMailer settings — enter your API token and address-book UUID, then switch on the integrations you want (WordPress, WooCommerce, Contact Form 7, WPForms). Each integration is opt-in, and existing contacts can be exported to CSV.
+2. Per-form field mapping — map each Contact Form 7 (or WPForms) form field to a SmartMailer address-book field.
+3. SmartMailer.cz — your address books. Contacts synced by this plugin land in the address book identified by the UUID you enter in the settings.
+4. SmartMailer.cz — dashboard overview with total contacts, e-mails sent and campaign statistics (delivered, opened, clicked).
+5. SmartMailer.cz — drag-and-drop newsletter editor used to design and send campaigns to the contacts you collect.
+
 == Changelog ==
+
+= 1.1.5 =
+* Full internationalization: English source strings + bundled Czech and Slovak translations (text domain `smartmailer`).
 
 = 1.1.4 =
 * Rewritten to native WordPress; removed the bundled Nette and Latte libraries (smaller footprint, no dependency conflicts).

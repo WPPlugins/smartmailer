@@ -13,7 +13,7 @@ add_filter(
 				get_admin_url() . 'admin.php'
 			)
 		);
-		$settings_link = '<a href="' . $url . '">' . esc_html__( 'Nastavení', 'smartmailer' ) . '</a>';
+		$settings_link = '<a href="' . $url . '">' . esc_html__( 'Settings', 'smartmailer' ) . '</a>';
 		array_unshift( $links, $settings_link );
 
 		return $links;

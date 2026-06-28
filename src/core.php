@@ -18,7 +18,7 @@ function smartmailer_write_notices(): void {
 	$smu = isset( $_GET['smu'] ) ? sanitize_text_field( wp_unslash( $_GET['smu'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	if ( '1' === $smu ) {
 		$class   = 'notice notice-success is-dismissible mt-4';
-		$message = __( 'Uloženo!', 'smartmailer' );
+		$message = __( 'Saved!', 'smartmailer' );
 
 		printf( '<div class="%1$s"><p>%2$s</p></div>', esc_attr( $class ), esc_html( $message ) );
 	}
@@ -35,7 +35,7 @@ function smartmailer_write_notices(): void {
 		$class   = 'notice notice-warning is-dismissible mt-4';
 		$message = sprintf(
 			/* translators: %s: URL stranky parovani poli */
-			__( 'Nezapomeňte provést párování polí Contact Form 7 <a href="%s">zde</a>.', 'smartmailer' ),
+			__( 'Don\'t forget to map the Contact Form 7 fields <a href="%s">here</a>.', 'smartmailer' ),
 			esc_url( $cf7_page_url )
 		);
 
@@ -52,7 +52,7 @@ function smartmailer_write_notices(): void {
 		$class   = 'notice notice-warning is-dismissible mt-4';
 		$message = sprintf(
 			/* translators: %s: URL stranky parovani poli */
-			__( 'Nezapomeňte provést párování polí WPForms <a href="%s">zde</a>.', 'smartmailer' ),
+			__( 'Don\'t forget to map the WPForms fields <a href="%s">here</a>.', 'smartmailer' ),
 			esc_url( $wpf_page_url )
 		);
 
