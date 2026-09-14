@@ -32,7 +32,7 @@ function smartmailer_settings_page(): void {
 	<div class="container mt-4">
 		<?php smartmailer_render_header(); ?>
 
-		<form method="post" action="">
+		<form method="post" action="" autocomplete="off">
 			<?php wp_nonce_field( 'smartmailer-options' ); ?>
 
 			<div class="row">
@@ -41,12 +41,12 @@ function smartmailer_settings_page(): void {
 
 					<div class="mb-3">
 						<label for="api-token">API Token</label>
-						<input type="text" name="apiToken" id="api-token" class="form-control" placeholder="smm_" value="<?php echo esc_attr( $api_token ); ?>" required />
+						<input type="text" name="apiToken" id="api-token" class="form-control" placeholder="smm_" value="<?php echo esc_attr( $api_token ); ?>" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required />
 						<small><?php esc_html_e( 'In the smartmailer.cz dashboard after login → Settings → API api_token → Generate', 'smartmailer' ); ?></small>
 					</div>
 					<div class="mb-3">
 						<label for="subscribe-list-uuid"><?php esc_html_e( 'Address book UUID to upload customer-account e-mails to', 'smartmailer' ); ?></label>
-						<input type="text" name="subscribeListUUID" id="subscribe-list-uuid" class="form-control" value="<?php echo esc_attr( $uuid ); ?>" required />
+						<input type="text" name="subscribeListUUID" id="subscribe-list-uuid" class="form-control" value="<?php echo esc_attr( $uuid ); ?>" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required />
 						<small><?php esc_html_e( 'You get the UUID value after creating an address book in SmartMailer', 'smartmailer' ); ?></small>
 					</div>
 				</div>

@@ -1,18 +1,20 @@
-=== SmartMailer – Email Marketing & Newsletters ===
+=== SmartMailer - rozesílka newsletterů a e-mailing pro WordPress ===
 Contributors: dominikshaim
-Tags: newsletter, email marketing, woocommerce, contact form 7, wpforms
+Tags: newsletter, rozesílka, e-mailing, email marketing, woocommerce
 Requires at least: 6.2
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.5
+Stable tag: 1.1.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Connect WordPress and WooCommerce to the SmartMailer.cz e-mail marketing service. Contacts are synchronised automatically as they are created.
+Rozesílka newsletterů a e-mailing pro WordPress a WooCommerce. Kontakty se do SmartMailer.cz synchronizují automaticky, jakmile vzniknou.
 
 == Description ==
 
 SmartMailer connects your WordPress site to the **SmartMailer.cz** e-mail marketing service. Once configured, new contacts are sent to your SmartMailer address book automatically, at the moment they are created on your site. No cron job is required.
+
+SmartMailer is part of **WooModuly.cz**, a collection of WordPress and WooCommerce plugins — see https://woomoduly.cz/produkt/smartmailer/.
 
 Contacts are collected from:
 
@@ -71,6 +73,9 @@ No data is sent until you enter a valid API token and enable at least one integr
 5. SmartMailer.cz — drag-and-drop newsletter editor used to design and send campaigns to the contacts you collect.
 
 == Changelog ==
+
+= 1.1.6 =
+* The plugin page now links to WooModuly.cz, the WordPress and WooCommerce plugin collection this plugin is part of.
 
 = 1.1.5 =
 * Full internationalization: English source strings + bundled Czech and Slovak translations (text domain `smartmailer`).
