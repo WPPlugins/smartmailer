@@ -11,3 +11,15 @@ delete_option('smartmailer_int_wordpress');
 delete_option('smartmailer_int_woocommerce');
 delete_option('smartmailer_int_contactform7');
 delete_option('smartmailer_int_wpforms');
+
+global $wpdb;
+$mapping_options = $wpdb->get_col($wpdb->prepare(
+    "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s",
+    $wpdb->esc_like('smartmailer_cf7_') . '%',
+    $wpdb->esc_like('smartmailer_wpforms_') . '%'
+));
+foreach ($mapping_options as $option_name) {
+    if (preg_match('/\Asmartmailer_(?:cf7|wpforms)_[0-9]+\z/', $option_name)) {
+        delete_option($option_name);
+    }
+}

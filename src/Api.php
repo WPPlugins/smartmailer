@@ -93,7 +93,8 @@ class SmartMailer_Api
      */
     public function deleteContacts(array $contacts, $addressBookUuid)
     {
-        return $this->request('/api/v1/addressbook/' . $addressBookUuid . '/contacts', 'DELETE', $contacts);
+        $body = array_key_exists('contacts', $contacts) ? $contacts : array('contacts' => $contacts);
+        return $this->request('/api/v1/addressbook/' . $addressBookUuid . '/contacts', 'DELETE', $body);
     }
 
 

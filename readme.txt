@@ -4,7 +4,7 @@ Tags: newsletter, rozesílka, e-mailing, email marketing, woocommerce
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.6
+Stable tag: 1.1.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,18 +14,18 @@ Rozesílka newsletterů a e-mailing pro WordPress a WooCommerce. Kontakty se do 
 
 SmartMailer connects your WordPress site to the **SmartMailer.cz** e-mail marketing service. Once configured, new contacts are sent to your SmartMailer address book automatically, at the moment they are created on your site. No cron job is required.
 
-SmartMailer is part of **WooModuly.cz**, a collection of WordPress and WooCommerce plugins — see https://woomoduly.cz/produkt/smartmailer/.
+SmartMailer is part of **WooModuly.cz**, a collection of WordPress and WooCommerce plugins - see https://woomoduly.cz/produkt/smartmailer/.
 
 Contacts are collected from:
 
-* **WordPress** – new user accounts and comment authors
-* **WooCommerce** – customers from new orders (billing name and e-mail)
-* **Contact Form 7** – submitted form entries (with per-form field mapping)
-* **WPForms** – submitted form entries (with per-form field mapping)
+* **WordPress** - new user accounts and comment authors
+* **WooCommerce** - customers from new orders (billing name and e-mail)
+* **Contact Form 7** - submitted form entries (with per-form field mapping)
+* **WPForms** - submitted form entries (with per-form field mapping)
 
 Each integration is opt-in and disabled by default. Nothing is transmitted until you enter a valid API token and turn an integration on.
 
-Contacts are **not** sent retroactively — only from the moment you set the plugin up. To import existing WordPress and WooCommerce contacts, the plugin can generate a CSV file that you import in the SmartMailer administration.
+Contacts are **not** sent retroactively - only from the moment you set the plugin up. To import existing WordPress and WooCommerce contacts, the plugin can generate a CSV file that you import in the SmartMailer administration.
 
 This plugin requires a SmartMailer.cz account. SmartMailer.cz is a third-party service; see the *External services* section below.
 
@@ -55,24 +55,28 @@ Yes. WooCommerce, Contact Form 7 and WPForms integrations appear only when those
 
 This plugin connects to the **SmartMailer.cz** e-mail marketing service to synchronise your contacts. The connection is required for the plugin's core functionality.
 
-When an integration is enabled, the plugin sends contact data — **first name, last name and e-mail address** — to the SmartMailer API at the moment a contact is created on your site (a user registers, a comment is posted, a WooCommerce order is placed, or a Contact Form 7 / WPForms form is submitted). Requests are made over HTTPS and authenticated with the API token you enter in the settings.
+When an integration is enabled, the plugin sends contact data - **first name, last name and e-mail address** - to the SmartMailer API at the moment a contact is created on your site (a user registers, a comment is posted, a WooCommerce order is placed, or a Contact Form 7 / WPForms form is submitted). Requests are made over HTTPS and authenticated with the API token you enter in the settings.
 
 No data is sent until you enter a valid API token and enable at least one integration. The CSV export feature generates a file for download in your browser and does **not** transmit data to SmartMailer.
 
-* Service provider: SmartMailer.cz — https://smartmailer.cz
+* Service provider: SmartMailer.cz - https://smartmailer.cz
 * API endpoint: https://smartmailer.cz/api/v1/
 * Terms of Service: https://smartmailer.cz/obchodni-podminky
 * Privacy Policy: https://smartmailer.cz/zasady-ochrany-osobnich-udaju
 
 == Screenshots ==
 
-1. SmartMailer settings — enter your API token and address-book UUID, then switch on the integrations you want (WordPress, WooCommerce, Contact Form 7, WPForms). Each integration is opt-in, and existing contacts can be exported to CSV.
-2. Per-form field mapping — map each Contact Form 7 (or WPForms) form field to a SmartMailer address-book field.
-3. SmartMailer.cz — your address books. Contacts synced by this plugin land in the address book identified by the UUID you enter in the settings.
-4. SmartMailer.cz — dashboard overview with total contacts, e-mails sent and campaign statistics (delivered, opened, clicked).
-5. SmartMailer.cz — drag-and-drop newsletter editor used to design and send campaigns to the contacts you collect.
+1. SmartMailer settings - enter your API token and address-book UUID, then switch on the integrations you want (WordPress, WooCommerce, Contact Form 7, WPForms). Each integration is opt-in, and existing contacts can be exported to CSV.
+2. Per-form field mapping - map each Contact Form 7 (or WPForms) form field to a SmartMailer address-book field.
+3. SmartMailer.cz - your address books. Contacts synced by this plugin land in the address book identified by the UUID you enter in the settings.
+4. SmartMailer.cz - dashboard overview with total contacts, e-mails sent and campaign statistics (delivered, opened, clicked).
+5. SmartMailer.cz - drag-and-drop newsletter editor used to design and send campaigns to the contacts you collect.
 
 == Changelog ==
+
+= 1.1.7 =
+* Fix contact e-mail fields and per-form mapping for WordPress, Contact Form 7 and WPForms.
+* Serialize multi-value form fields for the API, preserve bulk-delete payload compatibility and clean up per-form settings on uninstall.
 
 = 1.1.6 =
 * The plugin page now links to WooModuly.cz, the WordPress and WooCommerce plugin collection this plugin is part of.

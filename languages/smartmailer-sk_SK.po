@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: SmartMailer 1.1.5\n"
+"Project-Id-Version: SmartMailer 1.1.6\n"
 "Report-Msgid-Bugs-To: https://smartmailer.cz\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -89,3 +89,15 @@ msgstr "Plugin slúži na prepojenie WordPressu a WooCommerce s e-mailingovou sl
 
 msgid "You will find the field SLUG in the SmartMailer dashboard → Address books → Recipients → Edit address book. There you will see the SLUG of each field, by which the fields are mapped."
 msgstr "SLUG poľa nájdete v administrácii SmartMaileru → Adresáre → Príjemcovia → Upraviť adresár. Tu uvidíte pri každom poli SLUG, podľa ktorého sa polia párujú."
+
+msgid "https://woomoduly.cz/produkt/smartmailer/"
+msgstr "https://woomoduly.cz/produkt/smartmailer/"
+
+msgid "Connects WordPress and WooCommerce to the SmartMailer.cz e-mailing service. Contacts (accounts, comments, WooCommerce orders, Contact Form 7, WPForms) are transferred automatically from the moment the plugin is set up. The plugin is free."
+msgstr "Prepája WordPress a WooCommerce s e-mailingovou službou SmartMailer.cz. Kontakty (účty, komentáre, objednávky WooCommerce, Contact Form 7, WPForms) sa automaticky prenášajú od okamihu nastavenia pluginu. Plugin je zadarmo."
+
+msgid "SmartMailer.cz"
+msgstr "SmartMailer.cz"
+
+msgid "https://smartmailer.cz"
+msgstr "https://smartmailer.cz"

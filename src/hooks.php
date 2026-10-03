@@ -75,10 +75,16 @@ add_filter(
 	'wpcf7_before_send_mail',
 	function ( $contact_form, $abort, $submission ) {
 		if ( get_option( 'smartmailer_int_contactform7', false ) ) {
-			$data = apply_filters( 'smartmailer_cf7_fields', SmartMailerFunctions::getCF7Fields() );
+			$data = apply_filters( 'smartmailer_cf7_fields', SmartMailerFunctions::getCF7Fields( (int) $contact_form->id() ) );
+			$posted_data = $submission->get_posted_data();
+			$normalized_data = array();
+			foreach ( $posted_data as $key => $value ) {
+				$normalized_data[ str_ireplace( '-', '', sanitize_title( $key ) ) ] = $value;
+			}
 
 			foreach ( $data as $dataKey => $dataField ) {
-				$value = $submission->get_posted_data( $dataField['key'] );
+				$key = $dataField['key'];
+				$value = $posted_data[ $key ] ?? $normalized_data[ str_ireplace( '-', '', sanitize_title( $key ) ) ] ?? null;
 				if ( ! is_null( $value ) ) {
 					$data[ $dataKey ]['value'] = $value;
 				}
@@ -109,9 +115,10 @@ add_action(
 			}
 
 			foreach ( $data as $data_key => $data_field ) {
-				if ( array_key_exists( $data_field['key'], $sm_fields ) ) {
+				$key = str_ireplace( '-', '', sanitize_title( $data_field['key'] ) );
+				if ( array_key_exists( $key, $sm_fields ) ) {
 					$result_data[ $data_key ]['key']   = $data_field['key'];
-					$result_data[ $data_key ]['value'] = $sm_fields[ $data_field['key'] ];
+					$result_data[ $data_key ]['value'] = $sm_fields[ $key ];
 				}
 			}
 

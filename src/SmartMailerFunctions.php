@@ -38,7 +38,11 @@ class SmartMailerFunctions
         $result = array();
 
         foreach ($data as $key => $contact) {
-            $result[$key] = $contact['value'];
+            $value = $contact['value'];
+            if (is_array($value)) {
+                $value = implode(', ', $value);
+            }
+            $result[$key] = $value === null ? null : (string) $value;
         }
 
         return array(
@@ -67,7 +71,7 @@ class SmartMailerFunctions
     {
         return array(
             'EMAIL' => array(
-                'key' => 'email',
+                'key' => 'user_email',
                 'value' => null,
             ),
             'FNAME' => array(

@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: SmartMailer 1.1.5\n"
+"Project-Id-Version: SmartMailer 1.1.6\n"
 "Report-Msgid-Bugs-To: https://smartmailer.cz\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -91,4 +91,16 @@ msgid "The plugin connects WordPress and WooCommerce to the <a href=\"%s\" targe
 msgstr ""
 
 msgid "You will find the field SLUG in the SmartMailer dashboard → Address books → Recipients → Edit address book. There you will see the SLUG of each field, by which the fields are mapped."
+msgstr ""
+
+msgid "https://woomoduly.cz/produkt/smartmailer/"
+msgstr ""
+
+msgid "Connects WordPress and WooCommerce to the SmartMailer.cz e-mailing service. Contacts (accounts, comments, WooCommerce orders, Contact Form 7, WPForms) are transferred automatically from the moment the plugin is set up. The plugin is free."
+msgstr ""
+
+msgid "SmartMailer.cz"
+msgstr ""
+
+msgid "https://smartmailer.cz"
 msgstr ""
