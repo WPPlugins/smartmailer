@@ -103,7 +103,7 @@ function smartmailer_settings_page(): void {
 		</div>
 
 		<hr>
-		<p><?php echo wp_kses_post( sprintf( __( 'The plugin connects WordPress and WooCommerce to the <a href="%s" target="_blank" rel="noopener">SmartMailer.cz</a> e-mailing service and is free. It needs no cron — contacts are transferred automatically the moment they are created (for example when someone writes a blog comment, creates a WooCommerce order, and so on). Contacts are not transferred retroactively, only from the time you set the plugin up. To transfer contacts retroactively (WordPress and WooCommerce) you can export a CSV and then import it in the SmartMailer dashboard.', 'smartmailer' ), 'https://smartmailer.cz' ) ); ?></p>
+		<p><?php echo wp_kses_post( sprintf( __( 'The plugin connects WordPress and WooCommerce to the <a href="%s" target="_blank" rel="noopener">SmartMailer.cz</a> e-mailing service and is free. It needs no cron: contacts are transferred automatically the moment they are created (for example when someone writes a blog comment, creates a WooCommerce order, and so on). Contacts are not transferred retroactively, only from the time you set the plugin up. To transfer contacts retroactively (WordPress and WooCommerce) you can export a CSV and then import it in the SmartMailer dashboard.', 'smartmailer' ), 'https://smartmailer.cz' ) ); ?></p>
 	</div>
 	<?php
 }
@@ -134,7 +134,7 @@ function smartmailer_cf7_settings_page(): void {
 		);
 	}
 
-	smartmailer_render_mapping_page( __( 'Contact Form 7 — field mapping', 'smartmailer' ), $tabs, 'saveCF7Settings', __( 'You have no Contact Form 7 form', 'smartmailer' ) );
+	smartmailer_render_mapping_page( __( 'Contact Form 7: field mapping', 'smartmailer' ), $tabs, 'saveCF7Settings', __( 'You have no Contact Form 7 form', 'smartmailer' ) );
 }
 
 function smartmailer_wpf_settings_page(): void {
@@ -155,7 +155,7 @@ function smartmailer_wpf_settings_page(): void {
 		);
 	}
 
-	smartmailer_render_mapping_page( __( 'WPForms — field mapping', 'smartmailer' ), $tabs, 'saveWPFSettings', __( 'You have no WPForms form', 'smartmailer' ) );
+	smartmailer_render_mapping_page( __( 'WPForms: field mapping', 'smartmailer' ), $tabs, 'saveWPFSettings', __( 'You have no WPForms form', 'smartmailer' ) );
 }
 
 function smartmailer_render_mapping_page( string $title, array $tabs, string $submit_name, string $empty_msg ): void {

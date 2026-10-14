@@ -72,20 +72,20 @@ msgstr "Exportovat data do CSV"
 msgid "Select a form"
 msgstr "Vyberte formulář"
 
-msgid "Contact Form 7 — field mapping"
-msgstr "Contact Form 7 — párování polí"
+msgid "Contact Form 7: field mapping"
+msgstr "Contact Form 7: párování polí"
 
 msgid "You have no Contact Form 7 form"
 msgstr "Nemáte žádný CF7 formulář"
 
-msgid "WPForms — field mapping"
-msgstr "WPForms — párování polí"
+msgid "WPForms: field mapping"
+msgstr "WPForms: párování polí"
 
 msgid "You have no WPForms form"
 msgstr "Nemáte žádný WPForms formulář"
 
-msgid "The plugin connects WordPress and WooCommerce to the <a href=\"%s\" target=\"_blank\" rel=\"noopener\">SmartMailer.cz</a> e-mailing service and is free. It needs no cron — contacts are transferred automatically the moment they are created (for example when someone writes a blog comment, creates a WooCommerce order, and so on). Contacts are not transferred retroactively, only from the time you set the plugin up. To transfer contacts retroactively (WordPress and WooCommerce) you can export a CSV and then import it in the SmartMailer dashboard."
-msgstr "Plugin slouží pro napojení WordPressu a WooCommerce na e-mailingovou službu <a href=\"%s\" target=\"_blank\" rel=\"noopener\">SmartMailer.cz</a> a je k dispozici zdarma. Nepotřebuje žádný cron — kontakty se přenášejí automaticky v okamžiku vzniku (například když někdo napíše komentář na blogu, vytvoří objednávku ve WooCommerce apod.). Kontakty se nepřenášejí zpětně, pouze od doby, kdy jste plugin nastavili. Pro zpětný přenos kontaktů (WordPress a WooCommerce) lze vyexportovat CSV a následně jej naimportovat v administraci SmartMaileru."
+msgid "The plugin connects WordPress and WooCommerce to the <a href=\"%s\" target=\"_blank\" rel=\"noopener\">SmartMailer.cz</a> e-mailing service and is free. It needs no cron: contacts are transferred automatically the moment they are created (for example when someone writes a blog comment, creates a WooCommerce order, and so on). Contacts are not transferred retroactively, only from the time you set the plugin up. To transfer contacts retroactively (WordPress and WooCommerce) you can export a CSV and then import it in the SmartMailer dashboard."
+msgstr "Plugin slouží pro napojení WordPressu a WooCommerce na e-mailingovou službu <a href=\"%s\" target=\"_blank\" rel=\"noopener\">SmartMailer.cz</a> a je k dispozici zdarma. Nepotřebuje žádný cron: kontakty se přenášejí automaticky v okamžiku vzniku (například když někdo napíše komentář na blogu, vytvoří objednávku ve WooCommerce apod.). Kontakty se nepřenášejí zpětně, pouze od doby, kdy jste plugin nastavili. Pro zpětný přenos kontaktů (WordPress a WooCommerce) lze vyexportovat CSV a následně jej naimportovat v administraci SmartMaileru."
 
 msgid "You will find the field SLUG in the SmartMailer dashboard → Address books → Recipients → Edit address book. There you will see the SLUG of each field, by which the fields are mapped."
 msgstr "SLUG pole najdete v administraci SmartMaileru → Adresáře → Příjemci → Upravit adresář. Zde uvidíte u každého pole SLUG, podle kterého se pole párují."
