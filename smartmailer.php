@@ -3,7 +3,7 @@
 Plugin Name: SmartMailer
 Plugin URI: https://woomoduly.cz/produkt/smartmailer/
 Description: Connects WordPress and WooCommerce to the SmartMailer.cz e-mailing service. Contacts (accounts, comments, WooCommerce orders, Contact Form 7, WPForms) are transferred automatically from the moment the plugin is set up. The plugin is free.
-Version: 1.1.8
+Version: 1.1.9
 Requires at least: 6.2
 Requires PHP: 7.4
 Author: SmartMailer.cz
@@ -26,7 +26,7 @@ if (!defined('SMARTMAILER_PLUGIN_FILE')) {
     define('SMARTMAILER_PLUGIN_FILE', __FILE__);
 }
 
-define('SMARTMAILER_VERSION', '1.1.8');
+define('SMARTMAILER_VERSION', '1.1.9');
 define('SMARTMAILER_ROOT_DIR', __DIR__);
 define('SMARTMAILER_ASSETS_DIR_URL', plugins_url('/assets', __FILE__));
 

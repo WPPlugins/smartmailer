@@ -4,7 +4,7 @@ Tags: newsletter, rozesílka, e-mailing, email marketing, woocommerce
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.8
+Stable tag: 1.1.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -73,6 +73,10 @@ No data is sent until you enter a valid API token and enable at least one integr
 5. SmartMailer.cz: drag-and-drop newsletter editor used to design and send campaigns to the contacts you collect.
 
 == Changelog ==
+
+= 1.1.9 =
+* Contact Form 7 and WPForms field mappings saved by the older self-hosted version of the plugin are carried over once after the update; mappings filled in since then are kept.
+* Comments marked as spam or moved to the trash are no longer sent to SmartMailer.
 
 = 1.1.8 =
 * Admin page titles, texts and translations use a colon instead of long dashes.

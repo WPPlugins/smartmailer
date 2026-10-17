@@ -11,6 +11,7 @@ delete_option('smartmailer_int_wordpress');
 delete_option('smartmailer_int_woocommerce');
 delete_option('smartmailer_int_contactform7');
 delete_option('smartmailer_int_wpforms');
+delete_option('smartmailer_version');
 
 global $wpdb;
 $mapping_options = $wpdb->get_col($wpdb->prepare(

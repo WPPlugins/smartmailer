@@ -29,6 +29,10 @@ add_action(
 add_action(
 	'comment_post',
 	function ( $comment_id, $comment_approved ) {
+		// Spam (napr. oznaceny Akismetem) a komentare v kosi do SmartMaileru neposilame.
+		if ( 'spam' === $comment_approved || 'trash' === $comment_approved ) {
+			return;
+		}
 		if ( get_option( 'smartmailer_int_wordpress', false ) ) {
 			$comment = get_comment( $comment_id );
 			if ( $comment instanceof WP_Comment ) {

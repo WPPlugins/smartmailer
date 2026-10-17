@@ -17,7 +17,45 @@ final class SmartMailer {
 		$this->plugin_slug = plugin_basename( SMARTMAILER_ROOT_DIR );
 		$this->version     = SMARTMAILER_VERSION;
 
+		add_action( 'init', array( $this, 'maybe_upgrade' ) );
 		add_action( 'admin_init', array( $this, 'admin_init' ) );
+	}
+
+	// Jednou po aktualizaci podle verze ulozene v options; aktivacni hook se pri aktualizaci nespousti.
+	public function maybe_upgrade(): void {
+		$stored = (string) get_option( 'smartmailer_version', '' );
+		if ( SMARTMAILER_VERSION === $stored ) {
+			return;
+		}
+		if ( version_compare( $stored, '1.1.9', '<' ) ) {
+			$this->migrate_legacy_mappings();
+		}
+		update_option( 'smartmailer_version', SMARTMAILER_VERSION );
+	}
+
+	// Stara self-hosted kopie ukladala parovani poli jako sm_cf7_<id> a sm_wpforms_<id>, od 1.1.4
+	// se cte smartmailer_*. Prevezme se tam, kde novy klic chybi nebo nema zadnou vyplnenou
+	// hodnotu (stranka parovani v 1.1.4 az 1.1.8 ukladala i prazdna pole vsech formularu);
+	// vyplnene nove parovani zustava, stare klice taky.
+	private function migrate_legacy_mappings(): void {
+		global $wpdb;
+
+		$names = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- volby podle prefixu, WP na to API nema.
+			$wpdb->prepare(
+				"SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s",
+				$wpdb->esc_like( 'sm_cf7_' ) . '%',
+				$wpdb->esc_like( 'sm_wpforms_' ) . '%'
+			)
+		);
+		foreach ( $names as $name ) {
+			if ( ! preg_match( '/\Asm_((?:cf7|wpforms)_[0-9]+)\z/', $name, $match ) ) {
+				continue;
+			}
+			$new_name = 'smartmailer_' . $match[1];
+			if ( ! array_filter( (array) get_option( $new_name, array() ) ) ) {
+				update_option( $new_name, get_option( $name ), 'no' );
+			}
+		}
 	}
 
 	public function admin_init(): void {
