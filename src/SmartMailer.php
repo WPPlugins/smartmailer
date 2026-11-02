@@ -7,6 +7,8 @@ require_once __DIR__ . '/filters.php';
 require_once __DIR__ . '/menu.php';
 require_once __DIR__ . '/pages.php';
 require_once __DIR__ . '/hooks.php';
+require_once __DIR__ . '/Tracking.php';
+require_once __DIR__ . '/tracking-settings.php';
 
 final class SmartMailer {
 
@@ -96,6 +98,13 @@ final class SmartMailer {
 		update_option( 'smartmailer_int_woocommerce', isset( $_POST['integrationWoocommerce'] ) );
 		update_option( 'smartmailer_int_contactform7', isset( $_POST['integrationContactform7'] ) );
 		update_option( 'smartmailer_int_wpforms', isset( $_POST['integrationWpforms'] ) );
+		update_option('smartmailer_consent_only', isset($_POST['consentOnly']) ? '1' : '0');
+		update_option('smartmailer_consent_review', '0');
+		update_option('smartmailer_cookie_days', max(1, min(3650, (int) ($_POST['cookieDays'] ?? 365))));
+		update_option('smartmailer_first_conversion', isset($_POST['firstConversion']) ? '1' : '0');
+		$states = isset($_POST['conversionStates']) && is_array($_POST['conversionStates']) ? array_map('sanitize_key', wp_unslash($_POST['conversionStates'])) : array();
+		$allowed = function_exists('wc_get_order_statuses') ? array_map(function ($state) { return preg_replace('/^wc-/', '', $state); }, array_keys(wc_get_order_statuses())) : array();
+		update_option('smartmailer_conversion_states', array_values(array_intersect($states, $allowed)));
 
 		wp_safe_redirect( add_query_arg( array( 'page' => 'smartmailer-settings', 'smu' => 1 ), admin_url( 'admin.php' ) ) );
 		exit;

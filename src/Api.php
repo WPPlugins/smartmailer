@@ -50,7 +50,7 @@ class SmartMailer_Api
             $args['body'] = wp_json_encode($body);
         }
 
-        $response = wp_remote_request('https://' . $this->url . $endpoint, $args);
+        $response = wp_remote_request(rtrim((string) apply_filters('smartmailer_api_base_url', 'https://' . $this->url), '/') . $endpoint, $args);
 
         if (is_wp_error($response)) {
             return array(
@@ -66,6 +66,11 @@ class SmartMailer_Api
         );
     }
 
+
+    public function insertConversions(string $uuid, array $ids): array
+    {
+        return $this->request('/api/v1/campaign/' . $uuid . '/conversion/' . count($ids), 'POST', array('conversionIds' => array_values($ids)));
+    }
 
     public function checkToken()
     {
@@ -113,8 +118,11 @@ class SmartMailer_Api
             throw new Exception('No contacts');
         }
 
-        $result = $this->request('/api/v1/addressbook/' . $addressBookUuid . '/contacts', 'POST', $contacts);
+        return $this->insertContactsResult($addressBookUuid, $contacts)['body'];
+    }
 
-        return $result['body'];
+    public function insertContactsResult($addressBookUuid, array $contacts): array
+    {
+        return $this->request('/api/v1/addressbook/' . $addressBookUuid . '/contacts', 'POST', $contacts);
     }
 }

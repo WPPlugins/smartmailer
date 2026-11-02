@@ -1,134 +1,98 @@
 <?php
 
-defined( 'ABSPATH' ) || exit;
+defined('ABSPATH') || exit;
 
 require_once SMARTMAILER_ROOT_DIR . '/src/SmartMailerFunctions.php';
 
-// WordPress hook - user register.
-add_action(
-	'user_register',
-	function ( $user_id ) {
-		if ( get_option( 'smartmailer_int_wordpress', false ) ) {
-			$user = get_user_by( 'ID', $user_id );
-			if ( $user instanceof WP_User ) {
-				$data = apply_filters( 'smartmailer_user_fields', SmartMailerFunctions::getWPUserFields() );
+add_action('user_register', function ($user_id) {
+    if (!get_option('smartmailer_int_wordpress', false)) {
+        return;
+    }
+    $user = get_user_by('ID', $user_id);
+    if ($user instanceof WP_User) {
+        $data = apply_filters('smartmailer_user_fields', SmartMailerFunctions::getWPUserFields());
+        foreach ($data as $key => $field) {
+            $data[$key]['value'] = $user->get($field['key']);
+        }
+        SmartMailerFunctions::sendToSmartMailer($data, '1' === get_user_meta($user_id, SmartMailer_Tracking::CONSENT_META, true));
+    }
+}, 10, 1);
 
-				foreach ( $data as $data_key => $data_field ) {
-					$data[ $data_key ]['value'] = $user->get( $data_field['key'] );
-				}
+add_action('comment_post', function ($comment_id, $approved) {
+    if ('spam' === $approved || 'trash' === $approved || !get_option('smartmailer_int_wordpress', false)) {
+        return;
+    }
+    $comment = get_comment($comment_id);
+    if ($comment instanceof WP_Comment) {
+        $name = explode(' ', $comment->comment_author);
+        SmartMailerFunctions::sendToSmartMailer(array(
+            'FNAME' => array('value' => $name[0]),
+            'LNAME' => array('value' => $name[1] ?? null),
+            'EMAIL' => array('value' => $comment->comment_author_email),
+        ));
+    }
+}, 10, 2);
 
-				SmartMailerFunctions::sendToSmartMailer( $data );
-			}
-		}
-	},
-	10,
-	1
-);
+function smartmailer_sync_order($order_id): void
+{
+    if (!get_option('smartmailer_int_woocommerce', false)) {
+        return;
+    }
+    $order = wc_get_order($order_id);
+    if (!$order || $order->get_meta('_smartmailer_contact_sent')) {
+        return;
+    }
+    $billing = $order->get_base_data()['billing'];
+    $data = apply_filters('smartmailer_wc_fields', SmartMailerFunctions::getWCFields());
+    foreach ($data as $key => $field) {
+        if (array_key_exists($field['key'], $billing)) {
+            $data[$key]['value'] = $billing[$field['key']];
+        }
+    }
+    if (SmartMailerFunctions::sendToSmartMailer($data, '1' === $order->get_meta(SmartMailer_Tracking::CONSENT_META))) {
+        $order->update_meta_data('_smartmailer_contact_sent', '1');
+        $order->save();
+    }
+}
 
-// WordPress hook - comment
-add_action(
-	'comment_post',
-	function ( $comment_id, $comment_approved ) {
-		// Spam (napr. oznaceny Akismetem) a komentare v kosi do SmartMaileru neposilame.
-		if ( 'spam' === $comment_approved || 'trash' === $comment_approved ) {
-			return;
-		}
-		if ( get_option( 'smartmailer_int_wordpress', false ) ) {
-			$comment = get_comment( $comment_id );
-			if ( $comment instanceof WP_Comment ) {
-				$name = explode( ' ', $comment->comment_author );
-				$data = array();
+add_action('woocommerce_new_order', 'smartmailer_sync_order', 20, 1);
+add_action('woocommerce_checkout_order_processed', 'smartmailer_sync_order', 20, 1);
 
-				$data['FNAME']['value'] = $name[0];
-				$data['LNAME']['value'] = $name[1] ?? null;
-				$data['EMAIL']['value'] = $comment->comment_author_email;
+add_filter('wpcf7_before_send_mail', function ($form, $abort, $submission) {
+    if (!get_option('smartmailer_int_contactform7', false)) {
+        return $form;
+    }
+    $data = apply_filters('smartmailer_cf7_fields', SmartMailerFunctions::getCF7Fields((int) $form->id()));
+    $posted = $submission->get_posted_data();
+    $normalized = array();
+    foreach ($posted as $key => $value) {
+        $normalized[str_ireplace('-', '', sanitize_title($key))] = $value;
+    }
+    foreach ($data as $key => $field) {
+        $value = $posted[$field['key']] ?? $normalized[str_ireplace('-', '', sanitize_title($field['key']))] ?? null;
+        if (null !== $value) {
+            $data[$key]['value'] = $value;
+        }
+    }
+    SmartMailerFunctions::sendToSmartMailer($data, SmartMailer_Tracking::consented($data['CONSENT']['value'] ?? null));
+    return $form;
+}, 10, 3);
 
-				SmartMailerFunctions::sendToSmartMailer( $data );
-			}
-		}
-	},
-	10,
-	2
-);
-
-// WooCommerce hook - new order
-add_action(
-	'woocommerce_new_order',
-	function ( $order_id ) {
-		if ( get_option( 'smartmailer_int_woocommerce', false ) ) {
-			$order        = wc_get_order( $order_id );
-			$customerData = $order->get_base_data()['billing'];
-			$data         = apply_filters( 'smartmailer_wc_fields', SmartMailerFunctions::getWCFields() );
-
-			foreach ( $data as $dataKey => $dataField ) {
-				$keyExists = array_key_exists( $dataField['key'], $customerData );
-				if ( $keyExists ) {
-					$data[ $dataKey ]['value'] = $customerData[ $dataField['key'] ];
-				}
-			}
-
-			SmartMailerFunctions::sendToSmartMailer( $data );
-		}
-	},
-	10,
-	1
-);
-
-// Contact Form 7 hook - send form
-add_filter(
-	'wpcf7_before_send_mail',
-	function ( $contact_form, $abort, $submission ) {
-		if ( get_option( 'smartmailer_int_contactform7', false ) ) {
-			$data = apply_filters( 'smartmailer_cf7_fields', SmartMailerFunctions::getCF7Fields( (int) $contact_form->id() ) );
-			$posted_data = $submission->get_posted_data();
-			$normalized_data = array();
-			foreach ( $posted_data as $key => $value ) {
-				$normalized_data[ str_ireplace( '-', '', sanitize_title( $key ) ) ] = $value;
-			}
-
-			foreach ( $data as $dataKey => $dataField ) {
-				$key = $dataField['key'];
-				$value = $posted_data[ $key ] ?? $normalized_data[ str_ireplace( '-', '', sanitize_title( $key ) ) ] ?? null;
-				if ( ! is_null( $value ) ) {
-					$data[ $dataKey ]['value'] = $value;
-				}
-			}
-
-			SmartMailerFunctions::sendToSmartMailer( $data );
-		}
-
-		return $contact_form;
-	},
-	10,
-	3
-);
-
-// WPForms hook - send form
-add_action(
-	'wpforms_process_complete',
-	function ( $fields, $entry, $form_data, $entry_id ) {
-		$form_id   = (int) $form_data['id'];
-		$sm_fields = array();
-
-		if ( get_option( 'smartmailer_int_wpforms', false ) ) {
-			$data        = apply_filters( 'smartmailer_wpforms_fields', SmartMailerFunctions::getWPFormsFields( $form_id ) );
-			$result_data = array();
-
-			foreach ( $fields as $field ) {
-				$sm_fields[ str_ireplace( '-', '', sanitize_title( $field['name'] ) ) ] = $field['value'];
-			}
-
-			foreach ( $data as $data_key => $data_field ) {
-				$key = str_ireplace( '-', '', sanitize_title( $data_field['key'] ) );
-				if ( array_key_exists( $key, $sm_fields ) ) {
-					$result_data[ $data_key ]['key']   = $data_field['key'];
-					$result_data[ $data_key ]['value'] = $sm_fields[ $key ];
-				}
-			}
-
-			SmartMailerFunctions::sendToSmartMailer( $result_data );
-		}
-	},
-	10,
-	4
-);
+add_action('wpforms_process_complete', function ($fields, $entry, $form, $entry_id) {
+    if (!get_option('smartmailer_int_wpforms', false)) {
+        return;
+    }
+    $data = apply_filters('smartmailer_wpforms_fields', SmartMailerFunctions::getWPFormsFields((int) $form['id']));
+    $posted = array();
+    foreach ($fields as $field) {
+        $posted[str_ireplace('-', '', sanitize_title($field['name']))] = $field['value'];
+    }
+    $result = array();
+    foreach ($data as $key => $field) {
+        $normalized = str_ireplace('-', '', sanitize_title($field['key']));
+        if (array_key_exists($normalized, $posted)) {
+            $result[$key] = array('key' => $field['key'], 'value' => $posted[$normalized]);
+        }
+    }
+    SmartMailerFunctions::sendToSmartMailer($result, SmartMailer_Tracking::consented($result['CONSENT']['value'] ?? null));
+}, 10, 4);

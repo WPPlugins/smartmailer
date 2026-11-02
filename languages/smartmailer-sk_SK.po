@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: SmartMailer 1.1.6\n"
+"Project-Id-Version: SmartMailer 1.2.0\n"
 "Report-Msgid-Bugs-To: https://smartmailer.cz\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -84,8 +84,8 @@ msgstr "WPForms: párovanie polí"
 msgid "You have no WPForms form"
 msgstr "Nemáte žiadny formulár WPForms"
 
-msgid "The plugin connects WordPress and WooCommerce to the <a href=\"%s\" target=\"_blank\" rel=\"noopener\">SmartMailer.cz</a> e-mailing service and is free. It needs no cron: contacts are transferred automatically the moment they are created (for example when someone writes a blog comment, creates a WooCommerce order, and so on). Contacts are not transferred retroactively, only from the time you set the plugin up. To transfer contacts retroactively (WordPress and WooCommerce) you can export a CSV and then import it in the SmartMailer dashboard."
-msgstr "Plugin slúži na prepojenie WordPressu a WooCommerce s e-mailingovou službou <a href=\"%s\" target=\"_blank\" rel=\"noopener\">SmartMailer.cz</a> a je k dispozícii zadarmo. Nepotrebuje žiadny cron: kontakty sa prenášajú automaticky v okamihu vzniku (napríklad keď niekto napíše komentár na blogu, vytvorí objednávku vo WooCommerce a pod.). Kontakty sa neprenášajú spätne, iba od času, keď ste plugin nastavili. Na spätný prenos kontaktov (WordPress a WooCommerce) môžete vyexportovať CSV a následne ho naimportovať v administrácii SmartMaileru."
+msgid "The plugin connects WordPress and WooCommerce to the <a href=\"%s\" target=\"_blank\" rel=\"noopener\">SmartMailer.cz</a> e-mailing service and is free. Contacts are transferred automatically the moment they are created (for example when someone writes a blog comment, creates a WooCommerce order, and so on). Contacts are not transferred retroactively, only from the time you set the plugin up. To transfer contacts retroactively (WordPress and WooCommerce) you can export a CSV and then import it in the SmartMailer dashboard."
+msgstr "Plugin slúži na prepojenie WordPressu a WooCommerce s e-mailingovou službou <a href=\"%s\" target=\"_blank\" rel=\"noopener\">SmartMailer.cz</a> a je k dispozícii zadarmo. Kontakty sa prenášajú automaticky v okamihu vzniku (napríklad keď niekto napíše komentár na blogu, vytvorí objednávku vo WooCommerce a pod.). Kontakty sa neprenášajú spätne, iba od času, keď ste plugin nastavili. Na spätný prenos kontaktov (WordPress a WooCommerce) môžete vyexportovať CSV a následne ho naimportovať v administrácii SmartMaileru."
 
 msgid "You will find the field SLUG in the SmartMailer dashboard → Address books → Recipients → Edit address book. There you will see the SLUG of each field, by which the fields are mapped."
 msgstr "SLUG poľa nájdete v administrácii SmartMaileru → Adresáre → Príjemcovia → Upraviť adresár. Tu uvidíte pri každom poli SLUG, podľa ktorého sa polia párujú."
@@ -101,3 +101,33 @@ msgstr "SmartMailer.cz"
 
 msgid "https://smartmailer.cz"
 msgstr "https://smartmailer.cz"
+
+msgid "I agree to receive marketing e-mails."
+msgstr "Súhlasím so zasielaním marketingových e-mailov."
+
+msgid "Consent and campaign conversions"
+msgstr "Súhlas a konverzie z kampaní"
+
+msgid "Send only contacts with marketing consent"
+msgstr "Posielať len kontakty so súhlasom s marketingom"
+
+msgid "After updating, the existing contact transfer remains unchanged. Consider enabling marketing consent before saving."
+msgstr "Po aktualizácii zostáva doterajší prenos kontaktov zachovaný. Pred uložením zvážte zapnutie podmienky súhlasu s marketingom."
+
+msgid "Comments without consent are skipped. In Contact Form 7 and WPForms, map the marketing checkbox to CONSENT."
+msgstr "Komentáre bez súhlasu sa preskočia. V Contact Form 7 a WPForms namapujte marketingové zaškrtávacie políčko na CONSENT."
+
+msgid "Campaign cookie lifetime (days)"
+msgstr "Platnosť cookie kampane (dni)"
+
+msgid "Attribute only the first order after a campaign click"
+msgstr "Priradiť len prvú objednávku po kliknutí z kampane"
+
+msgid "Order statuses for sending conversions"
+msgstr "Stavy objednávok na odosielanie konverzií"
+
+msgid "Conversions run hourly through WP-Cron. You can also call this protected cron URL:"
+msgstr "Konverzie sa odosielajú každú hodinu cez WP-Cron. Môžete tiež volať túto chránenú cron URL:"
+
+msgid "Map the marketing checkbox to CONSENT. Without this mapping, forms are skipped when consent is required."
+msgstr "Marketingové zaškrtávacie políčko namapujte na CONSENT. Bez tohto mapovania sa formuláre pri vyžadovanom súhlase preskočia."

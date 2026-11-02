@@ -4,7 +4,7 @@ Tags: newsletter, rozesílka, e-mailing, email marketing, woocommerce
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.9
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Rozesílka newsletterů a e-mailing pro WordPress a WooCommerce. Kontakty se do 
 
 == Description ==
 
-SmartMailer connects your WordPress site to the **SmartMailer.cz** e-mail marketing service. Once configured, new contacts are sent to your SmartMailer address book automatically, at the moment they are created on your site. No cron job is required.
+SmartMailer connects your WordPress site to the **SmartMailer.cz** e-mail marketing service. Once configured, new contacts are sent to your SmartMailer address book automatically, at the moment they are created on your site. Contacts are sent immediately; campaign conversions use the hourly WP-Cron event or the protected cron URL shown in settings.
 
 SmartMailer is part of **WooModuly.cz**, a collection of WordPress and WooCommerce plugins, see https://woomoduly.cz/produkt/smartmailer/.
 
@@ -28,6 +28,10 @@ Each integration is opt-in and disabled by default. Nothing is transmitted until
 Contacts are **not** sent retroactively, only from the moment you set the plugin up. To import existing WordPress and WooCommerce contacts, the plugin can generate a CSV file that you import in the SmartMailer administration.
 
 This plugin requires a SmartMailer.cz account. SmartMailer.cz is a third-party service; see the *External services* section below.
+
+Campaign links use `?id_smartmailer=<campaign UUID>`. The last campaign click is kept for 365 days by default. With WP Consent API installed, the marketing category must be allowed before the cookie is stored or used. A qualifying WooCommerce order sends its campaign UUID and an anonymous, stable order identifier to SmartMailer. No order amount or customer data is included in conversion requests.
+
+On a new installation, only contacts with marketing consent are sent. Registration and WooCommerce checkout show an optional checkbox. In Contact Form 7 and WPForms, map the consent checkbox to `CONSENT`. Comments have no consent field and are skipped when this option is on. Updates keep the previous contact transfer behavior and display a reminder in settings.
 
 == Installation ==
 
@@ -73,6 +77,13 @@ No data is sent until you enter a valid API token and enable at least one integr
 5. SmartMailer.cz: drag-and-drop newsletter editor used to design and send campaigns to the contacts you collect.
 
 == Changelog ==
+
+= 1.2.0 =
+* Campaign attribution and WooCommerce conversion tracking with configurable order statuses, cookie lifetime and first-order attribution.
+* Stable anonymous conversion IDs, batching and retries after API errors.
+* Marketing consent for accounts, checkout and mapped Contact Form 7 / WPForms fields. Enabled by default on new installations; existing settings are preserved.
+* Users created through WP-CLI are also synchronised with SmartMailer according to the configured consent settings.
+
 
 = 1.1.9 =
 * Contact Form 7 and WPForms field mappings saved by the older self-hosted version of the plugin are carried over once after the update; mappings filled in since then are kept.

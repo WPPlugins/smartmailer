@@ -8,19 +8,27 @@ require_once __DIR__ . '/Api.php';
 class SmartMailerFunctions
 {
 
-    public static function sendToSmartMailer(array $data): void
+    public static function sendToSmartMailer(array $data, bool $consent = false): bool
     {
+        if (get_option('smartmailer_consent_only', true) && !$consent) {
+            return false;
+        }
+        unset($data['CONSENT']);
         $apiToken = get_option('smartmailer_api_token', null);
         $addressBookUuid = get_option('smartmailer_subscribe_uuid', null);
 
         if (!empty($apiToken) && !empty($addressBookUuid)) {
             try {
                 $api = new SmartMailer_Api($apiToken);
-                $api->insertContacts($addressBookUuid, self::getSerializedData($data));
+                $response = $api->insertContactsResult($addressBookUuid, self::getSerializedData($data));
+                $body = json_decode($response['body'], true);
+                return $response['http_code'] >= 200 && $response['http_code'] < 300
+                    && (!is_array($body) || ($body['status'] ?? '') !== 'error');
             } catch (\Exception $e) {
                 // Vypadek SmartMailer API nesmi shodit objednavku/registraci/odeslani formulare
             }
         }
+        return false;
     }
 
     private static function sanitizeCsvCell($value): string

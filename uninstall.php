@@ -12,6 +12,10 @@ delete_option('smartmailer_int_woocommerce');
 delete_option('smartmailer_int_contactform7');
 delete_option('smartmailer_int_wpforms');
 delete_option('smartmailer_version');
+wp_clear_scheduled_hook('smartmailer_conversions');
+foreach (array('consent_only', 'consent_review', 'conversion_states', 'cookie_days', 'first_conversion', 'conversion_key', 'cron_token') as $key) {
+    delete_option('smartmailer_' . $key);
+}
 
 global $wpdb;
 $mapping_options = $wpdb->get_col($wpdb->prepare(

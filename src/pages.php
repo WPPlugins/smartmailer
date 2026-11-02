@@ -89,6 +89,7 @@ function smartmailer_settings_page(): void {
 				</div>
 			</div>
 
+			<?php smartmailer_tracking_settings(); ?>
 			<div class="row">
 				<div class="col-6">
 					<button type="submit" name="saveSettings" class="btn btn-primary"><?php esc_html_e( 'Save', 'smartmailer' ); ?></button>
@@ -103,7 +104,7 @@ function smartmailer_settings_page(): void {
 		</div>
 
 		<hr>
-		<p><?php echo wp_kses_post( sprintf( __( 'The plugin connects WordPress and WooCommerce to the <a href="%s" target="_blank" rel="noopener">SmartMailer.cz</a> e-mailing service and is free. It needs no cron: contacts are transferred automatically the moment they are created (for example when someone writes a blog comment, creates a WooCommerce order, and so on). Contacts are not transferred retroactively, only from the time you set the plugin up. To transfer contacts retroactively (WordPress and WooCommerce) you can export a CSV and then import it in the SmartMailer dashboard.', 'smartmailer' ), 'https://smartmailer.cz' ) ); ?></p>
+		<p><?php echo wp_kses_post( sprintf( __( 'The plugin connects WordPress and WooCommerce to the <a href="%s" target="_blank" rel="noopener">SmartMailer.cz</a> e-mailing service and is free. Contacts are transferred automatically the moment they are created (for example when someone writes a blog comment, creates a WooCommerce order, and so on). Contacts are not transferred retroactively, only from the time you set the plugin up. To transfer contacts retroactively (WordPress and WooCommerce) you can export a CSV and then import it in the SmartMailer dashboard.', 'smartmailer' ), 'https://smartmailer.cz' ) ); ?></p>
 	</div>
 	<?php
 }
@@ -213,6 +214,7 @@ function smartmailer_render_mapping_page( string $title, array $tabs, string $su
 		</form>
 
 		<hr>
+		<p><?php esc_html_e('Map the marketing checkbox to CONSENT. Without this mapping, forms are skipped when consent is required.', 'smartmailer'); ?></p>
 		<p><?php esc_html_e( 'You will find the field SLUG in the SmartMailer dashboard → Address books → Recipients → Edit address book. There you will see the SLUG of each field, by which the fields are mapped.', 'smartmailer' ); ?></p>
 	</div>
 	<?php
