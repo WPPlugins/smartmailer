@@ -109,6 +109,45 @@ function smartmailer_settings_page(): void {
 	<?php
 }
 
+function smartmailer_form_settings_page(): void {
+	$uuid    = (string) get_option( 'smartmailer_form_uuid', '' );
+	$consent = (string) get_option( 'smartmailer_form_consent', '' );
+	?>
+	<div class="container mt-4">
+		<?php smartmailer_render_header(); ?>
+
+		<form method="post" action="" autocomplete="off">
+			<?php wp_nonce_field( 'smartmailer-options' ); ?>
+
+			<div class="row">
+				<div class="col-6">
+					<h2 class="h4"><?php esc_html_e( 'Subscription form', 'smartmailer' ); ?></h2>
+
+					<div class="mb-3">
+						<label for="smartmailer-form-uuid"><?php esc_html_e( 'Hosted form page address or form UUID', 'smartmailer' ); ?></label>
+						<input type="text" name="formUuid" id="smartmailer-form-uuid" class="form-control" value="<?php echo esc_attr( $uuid ); ?>" placeholder="https://smartmailer.cz/subscribe/..." autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" />
+						<small><?php esc_html_e( 'In the smartmailer.cz dashboard → Address books → Edit address book → Subscription form: turn the form on, keep "Require e-mail confirmation (double opt-in)" on, save the form and copy the "Hosted form page" address here. The form UUID is not the address book UUID.', 'smartmailer' ); ?></small>
+					</div>
+					<div class="mb-3">
+						<label for="smartmailer-form-consent"><?php esc_html_e( 'Consent wording', 'smartmailer' ); ?></label>
+						<textarea name="formConsent" id="smartmailer-form-consent" class="form-control" rows="3" placeholder="<?php echo esc_attr( SmartMailer_SubscribeForm::defaultConsentText() ); ?>"><?php echo esc_textarea( $consent ); ?></textarea>
+						<small><?php esc_html_e( 'Use the same consent wording as in the subscription form in SmartMailer, which stores it with the contact as proof of consent. Leave empty for the default wording.', 'smartmailer' ); ?></small>
+					</div>
+
+					<button type="submit" name="saveFormSettings" class="btn btn-primary"><?php esc_html_e( 'Save', 'smartmailer' ); ?></button>
+				</div>
+
+				<div class="col-6">
+					<h2 class="h4"><?php esc_html_e( 'Usage', 'smartmailer' ); ?></h2>
+					<p><?php echo wp_kses_post( __( 'Insert the form with the <code>[smartmailer_form]</code> shortcode or the <strong>SmartMailer: subscription form</strong> block, for example in a footer widget.', 'smartmailer' ) ); ?></p>
+					<p><?php esc_html_e( 'The visitor\'s browser sends the form directly to SmartMailer, which sends the confirmation e-mail. The contact is added to the address book after confirmation. The form does not need the API token and works without the integrations.', 'smartmailer' ); ?></p>
+				</div>
+			</div>
+		</form>
+	</div>
+	<?php
+}
+
 function smartmailer_cf7_settings_page(): void {
 	$tabs = array();
 

@@ -4,7 +4,7 @@ Tags: newsletter, rozesílka, e-mailing, email marketing, woocommerce
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,8 @@ Contacts are collected from:
 
 Each integration is opt-in and disabled by default. Nothing is transmitted until you enter a valid API token and turn an integration on.
 
+**Newsletter subscription form**: the `[smartmailer_form]` shortcode and the *SmartMailer: subscription form* block show the subscription form of your SmartMailer address book. The visitor's browser sends it directly to SmartMailer, which sends a confirmation e-mail (double opt-in) and adds the contact only after confirmation. The form needs no API token and works without the integrations.
+
 Contacts are **not** sent retroactively, only from the moment you set the plugin up. To import existing WordPress and WooCommerce contacts, the plugin can generate a CSV file that you import in the SmartMailer administration.
 
 This plugin requires a SmartMailer.cz account. SmartMailer.cz is a third-party service; see the *External services* section below.
@@ -40,6 +42,7 @@ On a new installation, only contacts with marketing consent are sent. Registrati
 3. Open **SmartMailer** in the admin menu.
 4. Enter your **API token** (SmartMailer administration → Settings → API → Generate) and the **address book UUID**.
 5. Enable the integrations you want (WordPress, WooCommerce, Contact Form 7, WPForms).
+6. For a newsletter subscription form, open **SmartMailer → Subscription form**, paste the hosted form page address from SmartMailer (Address books → Edit address book → Subscription form) and insert the `[smartmailer_form]` shortcode or the *SmartMailer: subscription form* block.
 
 == Frequently Asked Questions ==
 
@@ -55,6 +58,10 @@ No. Synchronisation starts when you enable an integration. For existing WordPres
 
 Yes. WooCommerce, Contact Form 7 and WPForms integrations appear only when those plugins are active.
 
+= How do I add a newsletter subscription form? =
+
+In SmartMailer, open the address book, turn its subscription form on and keep the e-mail confirmation (double opt-in) on. Paste the hosted form page address in **SmartMailer → Subscription form** and insert the `[smartmailer_form]` shortcode or the *SmartMailer: subscription form* block, for example in a footer widget. Use the same consent wording as in SmartMailer, which stores it with the contact.
+
 == External services ==
 
 This plugin connects to the **SmartMailer.cz** e-mail marketing service to synchronise your contacts. The connection is required for the plugin's core functionality.
@@ -63,8 +70,11 @@ When an integration is enabled, the plugin sends contact data (**first name, las
 
 No data is sent until you enter a valid API token and enable at least one integration. The CSV export feature generates a file for download in your browser and does **not** transmit data to SmartMailer.
 
+The subscription form is sent by the visitor's browser directly to SmartMailer (`https://smartmailer.cz/subscribe/<form UUID>`) when the visitor submits it: the **e-mail address**, the consent checkbox and an empty anti-spam field. Your WordPress server does not take part in the submission. SmartMailer records the visitor's IP address as part of the consent record and for abuse limits, sends the confirmation e-mail and shows the result page. Nothing is sent when a page with the form is only displayed.
+
 * Service provider: SmartMailer.cz (https://smartmailer.cz)
 * API endpoint: https://smartmailer.cz/api/v1/
+* Subscription form endpoint: https://smartmailer.cz/subscribe/
 * Terms of Service: https://smartmailer.cz/obchodni-podminky
 * Privacy Policy: https://smartmailer.cz/zasady-ochrany-osobnich-udaju
 
@@ -77,6 +87,9 @@ No data is sent until you enter a valid API token and enable at least one integr
 5. SmartMailer.cz: drag-and-drop newsletter editor used to design and send campaigns to the contacts you collect.
 
 == Changelog ==
+
+= 1.3.0 =
+* Newsletter subscription form: the `[smartmailer_form]` shortcode and the *SmartMailer: subscription form* block for the subscription form of a SmartMailer address book with confirmation by e-mail (double opt-in). The visitor's browser sends the form directly to SmartMailer; the form needs no API token.
 
 = 1.2.0 =
 * Campaign attribution and WooCommerce conversion tracking with configurable order statuses, cookie lifetime and first-order attribution.

@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: SmartMailer 1.2.0\n"
+"Project-Id-Version: SmartMailer 1.3.0\n"
 "Report-Msgid-Bugs-To: https://smartmailer.cz\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -131,3 +131,58 @@ msgstr "Konverze se odesílají každou hodinu přes WP-Cron. Můžete také vol
 
 msgid "Map the marketing checkbox to CONSENT. Without this mapping, forms are skipped when consent is required."
 msgstr "Marketingové zaškrtávátko namapujte na CONSENT. Bez tohoto mapování se formuláře při vyžadovaném souhlasu přeskočí."
+
+msgid "SmartMailer: set up the subscription form"
+msgstr "SmartMailer: nastavte formulář odběru"
+
+msgid "I agree to receive newsletters and commercial communications by e-mail. I can withdraw my consent at any time using the link in every e-mail."
+msgstr "Souhlasím se zasíláním obchodních sdělení a novinek e-mailem. Souhlas mohu kdykoli odvolat odkazem v každém e-mailu."
+
+msgid "E-mail"
+msgstr "E-mail"
+
+msgid "Subscribe"
+msgstr "Přihlásit se"
+
+msgid "The entered text does not contain the subscription form UUID. Copy the hosted form page address from SmartMailer."
+msgstr "Zadaný text neobsahuje UUID formuláře odběru. Zkopírujte adresu hostované stránky formuláře ze SmartMaileru."
+
+msgid "Subscription form"
+msgstr "Formulář odběru"
+
+msgid "Hosted form page address or form UUID"
+msgstr "Adresa hostované stránky formuláře nebo UUID formuláře"
+
+msgid "In the smartmailer.cz dashboard → Address books → Edit address book → Subscription form: turn the form on, keep \"Require e-mail confirmation (double opt-in)\" on, save the form and copy the \"Hosted form page\" address here. The form UUID is not the address book UUID."
+msgstr "V administraci smartmailer.cz → Adresáře → Upravit adresář → Přihlašovací formulář: zapněte formulář, nechte zapnuté \"Vyžadovat potvrzení e-mailem (double opt-in)\", formulář uložte a sem zkopírujte adresu \"Hostovaná stránka formuláře\". UUID formuláře není UUID adresáře."
+
+msgid "Consent wording"
+msgstr "Znění souhlasu"
+
+msgid "Use the same consent wording as in the subscription form in SmartMailer, which stores it with the contact as proof of consent. Leave empty for the default wording."
+msgstr "Použijte stejné znění souhlasu jako u přihlašovacího formuláře ve SmartMaileru, který ho u kontaktu ukládá jako doklad souhlasu. Prázdné pole použije výchozí znění."
+
+msgid "Usage"
+msgstr "Použití"
+
+msgid "Insert the form with the <code>[smartmailer_form]</code> shortcode or the <strong>SmartMailer: subscription form</strong> block, for example in a footer widget."
+msgstr "Formulář vložte shortcodem <code>[smartmailer_form]</code> nebo blokem <strong>SmartMailer: formulář odběru</strong>, třeba do widgetu v patičce."
+
+msgid "The visitor's browser sends the form directly to SmartMailer, which sends the confirmation e-mail. The contact is added to the address book after confirmation. The form does not need the API token and works without the integrations."
+msgstr "Prohlížeč návštěvníka odešle formulář přímo do SmartMaileru, který pošle potvrzovací e-mail. Kontakt přibude do adresáře až po potvrzení. Formulář nepotřebuje API token a funguje i bez integrací."
+
+msgctxt "block title"
+msgid "SmartMailer: subscription form"
+msgstr "SmartMailer: formulář odběru"
+
+msgctxt "block description"
+msgid "Newsletter subscription form. SmartMailer adds the contact after confirmation by e-mail."
+msgstr "Formulář pro přihlášení k odběru novinek. SmartMailer přidá kontakt po potvrzení e-mailem."
+
+msgctxt "block keyword"
+msgid "newsletter"
+msgstr "newsletter"
+
+msgctxt "block keyword"
+msgid "subscribe"
+msgstr "odběr"

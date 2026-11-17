@@ -9,6 +9,7 @@ require_once __DIR__ . '/pages.php';
 require_once __DIR__ . '/hooks.php';
 require_once __DIR__ . '/Tracking.php';
 require_once __DIR__ . '/tracking-settings.php';
+require_once __DIR__ . '/SubscribeForm.php';
 
 final class SmartMailer {
 
@@ -63,6 +64,7 @@ final class SmartMailer {
 	public function admin_init(): void {
 		$this->handle_export();
 		$this->handle_settings_save();
+		$this->handle_form_save();
 		$this->handle_cf7_save();
 		$this->handle_wpf_save();
 	}
@@ -107,6 +109,25 @@ final class SmartMailer {
 		update_option('smartmailer_conversion_states', array_values(array_intersect($states, $allowed)));
 
 		wp_safe_redirect( add_query_arg( array( 'page' => 'smartmailer-settings', 'smu' => 1 ), admin_url( 'admin.php' ) ) );
+		exit;
+	}
+
+	private function handle_form_save(): void {
+		if ( ! isset( $_POST['saveFormSettings'] ) ) {
+			return;
+		}
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		check_admin_referer( 'smartmailer-options' );
+
+		$input = sanitize_text_field( wp_unslash( $_POST['formUuid'] ?? '' ) );
+		$uuid  = SmartMailer_SubscribeForm::uuidFrom( $input );
+		update_option( 'smartmailer_form_uuid', $uuid );
+		update_option( 'smartmailer_form_consent', sanitize_textarea_field( wp_unslash( $_POST['formConsent'] ?? '' ) ) );
+
+		// Vlozeny text bez UUID by se jinak tise smazal.
+		wp_safe_redirect( add_query_arg( array( 'page' => 'smartmailer-form-settings', 'smu' => '' !== $input && '' === $uuid ? 2 : 1 ), admin_url( 'admin.php' ) ) );
 		exit;
 	}
 

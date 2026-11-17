@@ -23,6 +23,13 @@ function smartmailer_write_notices(): void {
 		printf( '<div class="%1$s"><p>%2$s</p></div>', esc_attr( $class ), esc_html( $message ) );
 	}
 
+	if ( '2' === $smu ) {
+		$class   = 'notice notice-error is-dismissible mt-4';
+		$message = __( 'The entered text does not contain the subscription form UUID. Copy the hosted form page address from SmartMailer.', 'smartmailer' );
+
+		printf( '<div class="%1$s"><p>%2$s</p></div>', esc_attr( $class ), esc_html( $message ) );
+	}
+
 	$current_page = isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
 	if ( SmartMailerFunctions::isContactForm7Active() && 'smartmailer-settings' === $current_page ) {

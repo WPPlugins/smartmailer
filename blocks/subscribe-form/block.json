@@ -1,0 +1,15 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "smartmailer/subscribe-form",
+	"title": "SmartMailer: subscription form",
+	"category": "widgets",
+	"icon": "email",
+	"description": "Newsletter subscription form. SmartMailer adds the contact after confirmation by e-mail.",
+	"keywords": [ "newsletter", "subscribe" ],
+	"textdomain": "smartmailer",
+	"supports": {
+		"html": false
+	},
+	"editorScript": "file:./index.js"
+}
