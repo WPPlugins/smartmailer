@@ -2,9 +2,9 @@
 Contributors: dominikshaim
 Tags: newsletter, rozesílka, e-mailing, email marketing, woocommerce
 Requires at least: 6.2
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -87,6 +87,9 @@ The subscription form is sent by the visitor's browser directly to SmartMailer (
 5. SmartMailer.cz: drag-and-drop newsletter editor used to design and send campaigns to the contacts you collect.
 
 == Changelog ==
+
+= 1.3.1 =
+* Fixed: the Czech language pack did not include the subscription form texts, so the form button was shown in English as "Subscribe".
 
 = 1.3.0 =
 * Newsletter subscription form: the `[smartmailer_form]` shortcode and the *SmartMailer: subscription form* block for the subscription form of a SmartMailer address book with confirmation by e-mail (double opt-in). The visitor's browser sends the form directly to SmartMailer; the form needs no API token.
